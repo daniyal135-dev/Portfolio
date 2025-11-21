@@ -77,6 +77,21 @@ export default function Profile() {
                 </svg>
               </a>
             </div>
+            <div className="resume-links">
+              <a href="https://flowcv.com/resume/jh9s17auu3" target="_blank" rel="noopener noreferrer" className="btn btn-resume-view">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M10 2L3 7V17C3 17.5304 3.21071 18.0391 3.58579 18.4142C3.96086 18.7893 4.46957 19 5 19H15C15.5304 19 16.0391 18.7893 16.4142 18.4142C16.7893 18.0391 17 17.5304 17 17V7L10 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M10 2V10L17 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                <span>View Live Resume</span>
+              </a>
+              <a href="/resume.pdf" download="Muhammad-Danyal-Resume.pdf" className="btn btn-resume-download">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M10 13V3M10 13L6 9M10 13L14 9M3 17H17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                <span>Download Resume</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

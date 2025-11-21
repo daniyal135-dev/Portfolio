@@ -9,7 +9,7 @@ const projects = [
     description: 'Built a Next.js–Python full-stack web application for detecting deepfake media across images, videos, and text using a fine-tuned ResNet50 model with transfer learning, achieving 94% accuracy in real-time classification.',
     details: 'Implemented Grad-CAM heatmap visualization for explainable AI decisions, integrated Django REST Framework backend with PostgreSQL database, and deployed using Docker containerization for scalable production environments.',
     tags: ['Next.js', 'Python', 'Django', 'ResNet50', 'PostgreSQL', 'Docker', 'Grad-CAM'],
-    status: 'Completed',
+    status: 'To be launched soon',
     gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
   },
   {
@@ -79,7 +79,9 @@ export default function Projects() {
                 </div>
                 <div className="project-header-content">
                   <h3 className="project-title">{project.title}</h3>
-                  <span className="project-status">{project.status}</span>
+                  <span className={`project-status ${project.status === 'To be launched soon' ? 'status-coming-soon' : ''}`}>
+                    {project.status}
+                  </span>
                 </div>
               </div>
               <p className="project-description">{project.description}</p>

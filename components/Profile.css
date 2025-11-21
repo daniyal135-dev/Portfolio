@@ -193,7 +193,14 @@
 .profile-links {
   display: flex;
   gap: 1rem;
+  margin-bottom: 1.5rem;
   animation: slideInLeft 0.8s ease-out 1s both;
+}
+
+.resume-links {
+  display: flex;
+  gap: 1rem;
+  animation: slideInLeft 0.8s ease-out 1.2s both;
 }
 
 .profile-links .btn {
@@ -226,6 +233,43 @@
   border-color: rgba(255, 255, 255, 0.5);
   transform: translateY(-3px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.btn-resume-view,
+.btn-resume-download {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  text-decoration: none;
+}
+
+.btn-resume-view:hover,
+.btn-resume-download:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.btn-resume-view svg,
+.btn-resume-download svg {
+  transition: transform 0.3s ease;
+}
+
+.btn-resume-view:hover svg {
+  transform: rotate(-10deg) scale(1.1);
+}
+
+.btn-resume-download:hover svg {
+  transform: translateY(3px);
 }
 
 .profile-content.animate-in .profile-name,
@@ -276,6 +320,15 @@
   }
   
   .profile-links .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .resume-links {
+    flex-direction: column;
+  }
+  
+  .resume-links .btn {
     width: 100%;
     justify-content: center;
   }
