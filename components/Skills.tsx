@@ -57,15 +57,22 @@ export default function Skills() {
             >
               <h3>{cat.title}</h3>
               <div className="skill-list">
-                {cat.skills.map((s) => (
-                  <div key={s.name} className="skill-row">
+                {cat.skills.map((s, j) => (
+                  <div
+                    key={s.name}
+                    className="skill-row reveal-up"
+                    style={{ '--i': j + 1 } as React.CSSProperties}
+                  >
                     <div className="skill-meta">
                       <span className="skill-icon">{s.icon}</span>
                       <span className="skill-name">{s.name}</span>
                       <span className="skill-pct">{s.level}%</span>
                     </div>
                     <div className="skill-bar">
-                      <div className="skill-fill" style={{ width: `${s.level}%` }} />
+                      <div
+                        className="skill-fill"
+                        style={{ '--w': `${s.level}%` } as React.CSSProperties}
+                      />
                     </div>
                   </div>
                 ))}

@@ -32,7 +32,7 @@ export default function About() {
   return (
     <section id="about" className="about">
       <div className="container about-grid">
-        <div className="about-photo-col reveal-up">
+        <div className="about-photo-col reveal-left">
           <div className="orbit">
             <div className="orbit-ring" />
             <div className="orbit-photo">
@@ -41,30 +41,25 @@ export default function About() {
           </div>
         </div>
 
-        <div className="about-content">
-          <h2
-            className="section-title grad-purple about-title reveal-up"
-            style={{ '--i': 1 } as React.CSSProperties}
-          >
-            About Me
-          </h2>
-          <h3 className="about-heading reveal-up" style={{ '--i': 2 } as React.CSSProperties}>
+        <div className="about-content reveal-right">
+          <h2 className="section-title grad-purple about-title">About Me</h2>
+          <h3 className="about-heading">
             AI &amp; Full-Stack Web Developer passionate about building intelligent systems
           </h3>
-          <p className="reveal-up" style={{ '--i': 3 } as React.CSSProperties}>
+          <p>
             I build intelligent web applications using Python, Django, Flask, React, and
             Next.js. My work bridges complex machine learning models with scalable,
             production-ready web architectures — spanning NLP, computer vision, and deep
             learning deployment.
           </p>
-          <p className="reveal-up" style={{ '--i': 4 } as React.CSSProperties}>
+          <p>
             With hands-on experience at <strong>Ksoft</strong> and <strong>Robx.AI</strong>,
             I&apos;ve built LAN messengers, YOLO detection systems, recommendation engines,
             and AI chatbots. I&apos;m passionate about creating real-world products through
             full-stack development, model deployment, and cloud-ready applications.
           </p>
 
-          <div className="about-features reveal-up" style={{ '--i': 5 } as React.CSSProperties}>
+          <div className="about-features">
             {features.map((f) => (
               <div key={f.label} className="about-feature">
                 <span className="feature-icon">{f.icon}</span>
@@ -73,10 +68,7 @@ export default function About() {
             ))}
           </div>
 
-          <blockquote
-            className="about-quote reveal-up"
-            style={{ '--i': 6 } as React.CSSProperties}
-          >
+          <blockquote className="about-quote">
             &ldquo;Engineering the future with AI — one model and one API at a time.&rdquo;
           </blockquote>
         </div>

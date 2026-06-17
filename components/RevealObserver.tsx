@@ -4,7 +4,9 @@ import { useEffect } from 'react'
 
 export default function RevealObserver() {
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>('.reveal-up'))
+    const els = Array.from(
+      document.querySelectorAll<HTMLElement>('.reveal-up, .reveal-left, .reveal-right')
+    )
 
     const observer = new IntersectionObserver(
       (entries) => {

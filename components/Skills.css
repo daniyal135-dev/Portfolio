@@ -64,8 +64,15 @@
 
 .skill-fill {
   height: 100%;
+  width: 0;
   border-radius: 4px;
   background: linear-gradient(90deg, #ec4899, #a855f7);
+  transition: width 1s ease;
+  transition-delay: calc(var(--i, 0) * 0.1s + 0.25s);
+}
+
+.skill-row.in .skill-fill {
+  width: var(--w);
 }
 
 @media (max-width: 768px) {
