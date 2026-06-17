@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import ImagePlaceholder from './ImagePlaceholder'
+import RobotFace from './RobotFace'
 import './Contact.css'
 
 export default function Contact() {
@@ -98,8 +98,9 @@ export default function Contact() {
           <div className="contact-side reveal-up" style={{ '--i': 1 } as React.CSSProperties}>
             <div className="bot-card">
               <div className="bot-avatar">
-                {/* Add src="/robot.png" when ready */}
-                <ImagePlaceholder label="Robot / Avatar" />
+                <div className="bot-swing">
+                  <RobotFace />
+                </div>
               </div>
               <p className="bot-quote">&ldquo;Ready to process your ideas into reality!&rdquo;</p>
             </div>

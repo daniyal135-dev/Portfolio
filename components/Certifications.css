@@ -24,6 +24,11 @@
   border-left: 2px solid var(--border);
 }
 
+.edu-item.reveal-up {
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition-delay: calc(var(--i, 0) * 0.2s);
+}
+
 .edu-item:last-child {
   border-left-color: transparent;
   padding-bottom: 0;
@@ -68,12 +73,17 @@
 .cert-card {
   display: flex;
   gap: 16px;
-  background: var(--bg-card);
-  backdrop-filter: blur(12px);
+  background: rgba(15, 20, 40, 0.28);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 20px 22px;
   transition: all var(--transition);
+}
+
+.cert-card.reveal-up {
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition-delay: calc(var(--i, 0) * 0.18s);
 }
 
 .cert-card:hover {

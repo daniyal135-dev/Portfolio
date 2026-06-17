@@ -52,11 +52,15 @@ export default function Certifications() {
         </div>
 
         <div className="certs-layout">
-          <div className="edu-col reveal-up">
-            <h3 className="col-heading">Education</h3>
+          <div className="edu-col">
+            <h3 className="col-heading reveal-up">Education</h3>
             <div className="edu-timeline">
-              {education.map((e) => (
-                <div key={e.degree} className="edu-item">
+              {education.map((e, i) => (
+                <div
+                  key={e.degree}
+                  className="edu-item reveal-up"
+                  style={{ '--i': i + 1 } as React.CSSProperties}
+                >
                   <span className="edu-period">{e.period}</span>
                   <h4>{e.degree}</h4>
                   <p>{e.school}</p>
@@ -65,11 +69,15 @@ export default function Certifications() {
             </div>
           </div>
 
-          <div className="cert-col reveal-up" style={{ '--i': 1 } as React.CSSProperties}>
-            <h3 className="col-heading">Courses &amp; Certifications</h3>
+          <div className="cert-col">
+            <h3 className="col-heading reveal-up">Courses &amp; Certifications</h3>
             <div className="cert-list">
-              {items.map((c) => (
-                <div key={c.title} className="cert-card">
+              {items.map((c, i) => (
+                <div
+                  key={c.title}
+                  className="cert-card reveal-up"
+                  style={{ '--i': i + 1 } as React.CSSProperties}
+                >
                   <span className="cert-icon">{c.icon}</span>
                   <div className="cert-body">
                     <div className="cert-top">
