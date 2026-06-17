@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Muhammad Danyal - AI & ML Developer',
-  description: 'AI & Machine Learning enthusiast with hands-on experience developing AI-driven solutions using Python, NLP, and Computer Vision.',
+  title: 'Muhammad Danyal | AI & Full-Stack Web Developer',
+  description:
+    'AI Engineer Portfolio — Building intelligent systems with Python, Django, Flask, React, Next.js, and modern AI technologies.',
 }
 
 export default function RootLayout({
@@ -17,4 +18,3 @@ export default function RootLayout({
     </html>
   )
 }
-

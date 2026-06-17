@@ -1,105 +1,79 @@
-'use client'
-
-import { useEffect, useRef } from 'react'
 import './Projects.css'
 
 const projects = [
   {
-    title: 'Deep Media Investigation (DMI) Platform',
-    description: 'Built a Next.js–Python full-stack web application for detecting deepfake media across images, videos, and text using a fine-tuned ResNet50 model with transfer learning, achieving 94% accuracy in real-time classification.',
-    details: 'Implemented Grad-CAM heatmap visualization for explainable AI decisions, integrated Django REST Framework backend with PostgreSQL database, and deployed using Docker containerization for scalable production environments.',
-    tags: ['Next.js', 'Python', 'Django', 'ResNet50', 'PostgreSQL', 'Docker', 'Grad-CAM'],
-    status: 'To be launched soon',
-    gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+    title: 'AI Deepfake Detection Platform',
+    description:
+      'Full-stack Next.js–Python app detecting deepfakes across images, videos, and text using Vision Transformers (ViT) with 94% accuracy, Grad-CAM explainability, Django REST, and Docker.',
+    tags: ['Next.js', 'Python', 'ViT', 'Django', 'Docker'],
+    gradient: 'linear-gradient(135deg, #ec4899, #a855f7)',
+    icon: '🛡️',
   },
   {
-    title: 'NLP-based Virtual Assistant',
-    description: 'Developed a Python-Flask application with PDF upload, advanced text analytics including tokenization, sentiment analysis, translation, and summarization.',
-    details: 'Built a chatbot interface for extracting and interacting with key document insights, enabling users to query and understand complex documents efficiently.',
-    tags: ['Python', 'Flask', 'NLP', 'Chatbot', 'PDF Processing'],
-    status: 'Completed',
-    gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
+    title: 'NLP Virtual Assistant',
+    description:
+      'Python-Flask app with PDF upload, tokenization, sentiment analysis, translation, summarization, and a chatbot interface for extracting and interacting with document insights.',
+    tags: ['Python', 'Flask', 'NLP', 'Chatbot'],
+    gradient: 'linear-gradient(135deg, #8b5cf6, #6366f1)',
+    icon: '💬',
   },
   {
-    title: 'Computer Vision Image Recognition System',
-    description: 'Built a React–Python application integrating multiple deep learning models for accurate real-time image recognition.',
-    details: 'Integrated MobileNetV2 (cats vs. dogs), VGG16 (flower classification), and YOLOv8 (object detection) with fine-tuning for production-ready performance.',
-    tags: ['React', 'Python', 'MobileNetV2', 'VGG16', 'YOLOv8', 'Computer Vision'],
-    status: 'Completed',
-    gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
+    title: 'Computer Vision Recognition',
+    description:
+      'React–Python app integrating MobileNetV2 (cats vs. dogs), VGG16 (flowers), and YOLOv8 (object detection) with fine-tuning for real-time multi-task image recognition.',
+    tags: ['React', 'YOLOv8', 'VGG16', 'PyTorch'],
+    gradient: 'linear-gradient(135deg, #22d3ee, #3b82f6)',
+    icon: '👁️',
   },
   {
     title: 'TikTok Automation Bot',
-    description: 'Developed a Python-based bot that automates keyword-driven engagement by posting targeted comments on niche-related TikTok videos.',
-    details: 'Implemented intelligent content analysis and automated interaction to boost brand visibility and audience reach with high precision targeting.',
-    tags: ['Python', 'Automation', 'Selenium', 'Web Scraping'],
-    status: 'Completed',
-    gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)'
-  }
+    description:
+      'Python bot that automates keyword-driven engagement by posting targeted comments on niche TikTok videos to boost brand visibility and audience reach.',
+    tags: ['Python', 'Selenium', 'Automation'],
+    gradient: 'linear-gradient(135deg, #34d399, #10b981)',
+    icon: '🤖',
+  },
 ]
 
 export default function Projects() {
-  const projectsRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry, index) => {
-          if (entry.isIntersecting) {
-            setTimeout(() => {
-              entry.target.classList.add('animate-in')
-            }, index * 100)
-          }
-        })
-      },
-      { threshold: 0.1 }
-    )
-
-    const cards = projectsRef.current?.querySelectorAll('.project-card')
-    cards?.forEach((card) => observer.observe(card))
-
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <section id="projects" className="projects-section">
+    <section id="projects" className="projects">
       <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">
-            <span className="title-accent">Recent</span> Projects
-          </h2>
-          <p className="section-subtitle">Showcasing my latest work in AI, ML, and full-stack development</p>
+        <div className="section-head reveal-up">
+          <h2 className="section-title grad-pink">Featured Projects</h2>
+          <p className="section-desc">
+            Interactive gallery showcasing AI/ML projects that push the boundaries of what&apos;s possible
+          </p>
         </div>
-        <div className="projects-grid" ref={projectsRef}>
-          {projects.map((project, index) => (
-            <div key={index} className="project-card">
-              <div className="project-header">
-                <div className="project-icon" style={{ background: project.gradient }}>
-                  <span>{project.title.charAt(0)}</span>
+
+        <div className="projects-grid">
+          {projects.map((p, i) => (
+            <article
+              key={p.title}
+              className="project-card reveal-up"
+              style={{ '--i': i } as React.CSSProperties}
+            >
+              <div className="project-top">
+                <div className="project-icon" style={{ background: p.gradient }}>
+                  <span>{p.icon}</span>
                 </div>
-                <div className="project-header-content">
-                  <h3 className="project-title">{project.title}</h3>
-                  <span className={`project-status ${project.status === 'To be launched soon' ? 'status-coming-soon' : ''}`}>
-                    {project.status}
-                  </span>
+                <div className="project-corner">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                    <path d="M14 5h5v5M19 5l-7 7M12 5H6a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1v-6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                    <path d="M6 4h12a1 1 0 011 1v15l-7-4-7 4V5a1 1 0 011-1z" strokeLinejoin="round" />
+                  </svg>
                 </div>
               </div>
-              <p className="project-description">{project.description}</p>
-              <p className="project-details">{project.details}</p>
+              <h3 className="project-title">{p.title}</h3>
+              <p className="project-desc">{p.description}</p>
               <div className="project-tags">
-                {project.tags.map((tag, tagIndex) => (
-                  <span key={tagIndex} className="project-tag">{tag}</span>
+                {p.tags.map((t) => (
+                  <span key={t}>{t}</span>
                 ))}
               </div>
-              <div className="project-footer">
-                <a href="#" className="project-link">
-                  View Project
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path d="M7 3L14 10L7 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-                  </svg>
-                </a>
-              </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

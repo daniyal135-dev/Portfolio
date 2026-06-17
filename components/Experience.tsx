@@ -1,98 +1,61 @@
-'use client'
-
-import { useEffect, useRef } from 'react'
 import './Experience.css'
 
 const experiences = [
   {
+    title: 'AI Application Developer Intern',
     company: 'Robx.AI',
-    position: 'AI Developer Intern',
-    period: 'Jan 2025 – Mar 2025',
-    location: 'Remote',
+    period: 'Jan 2025 – Mar 2025 · Remote',
+    description:
+      'Built an AI-powered chatbot for automated responses, implemented YOLOv8 real-time object detection, developed an AI presentation generator, and improved background-removal workflows with clean data preprocessing pipelines.',
+    tags: ['Python', 'YOLOv8', 'NLP', 'OpenAI', 'Data Cleaning'],
     icon: '🤖',
-    gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    description: [
-      'Developed an AI-powered chatbot to automate responses and improve user engagement.',
-      'Implemented YOLOv8-based real-time object detection, enhancing accuracy and speed.',
-      'Built an AI-driven presentation generator, automating PowerPoint creation from text inputs.',
-      'Improved AI-based background removal workflows for seamless image editing.',
-      'Conducted data preprocessing and cleaning to ensure high-quality ML inputs.'
-    ]
+    gradient: 'linear-gradient(135deg, #8b5cf6, #6366f1)',
   },
   {
+    title: 'AI & Full-Stack Developer Intern',
     company: 'Ksoft',
-    position: 'Intern – Artificial Intelligence & Machine Learning',
-    period: 'Oct 2024 – Jan 2025',
-    location: 'Islamabad, Pakistan',
+    period: 'Oct 2024 – Jan 2025 · Islamabad',
+    description:
+      'Developed a full-stack LAN Messenger with Flask, PostgreSQL, and Docker. Built YOLO license-plate detection on a custom dataset, MobileNetV2/VGG16 classification APIs, and an ML recommendation system integrated with Flask & PostgreSQL.',
+    tags: ['Flask', 'PostgreSQL', 'Docker', 'YOLO', 'REST API'],
     icon: '💼',
-    gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-    description: [
-      'Developed a Python-based LAN Messenger for local network communication within the organization.',
-      'Implemented a YOLO-based model trained on a custom car license plate dataset for real-time detection and number extraction.',
-      'Worked on Machine Learning and Deep Learning models including ANN and CNN for image classification tasks.',
-      'Built a Recommendation System to suggest relevant items based on user data and preferences.'
-    ]
-  }
+    gradient: 'linear-gradient(135deg, #22d3ee, #3b82f6)',
+  },
 ]
 
 export default function Experience() {
-  const experienceRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry, index) => {
-          if (entry.isIntersecting) {
-            setTimeout(() => {
-              entry.target.classList.add('animate-in')
-            }, index * 200)
-          }
-        })
-      },
-      { threshold: 0.1 }
-    )
-
-    const items = experienceRef.current?.querySelectorAll('.experience-item')
-    items?.forEach((item) => observer.observe(item))
-
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <section id="experience" className="experience-section">
+    <section id="experience" className="experience">
       <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">
-            <span className="title-accent">Professional</span> Experience
-          </h2>
-          <p className="section-subtitle">My journey in AI & Machine Learning development</p>
+        <div className="section-head reveal-up">
+          <h2 className="section-title grad-cyan">Experience Timeline</h2>
+          <p className="section-desc">My journey in AI engineering and full-stack development</p>
         </div>
-        <div className="experience-timeline" ref={experienceRef}>
-          {experiences.map((exp, index) => (
-            <div key={index} className="experience-item">
-              <div className="experience-line"></div>
-              <div className="experience-dot" style={{ background: exp.gradient }}>
-                <span className="experience-icon">{exp.icon}</span>
-              </div>
-              <div className="experience-content">
-                <div className="experience-header">
+
+        <div className="timeline">
+          <div className="timeline-line" />
+          {experiences.map((exp, i) => (
+            <div
+              key={exp.title}
+              className={`tl-item reveal-up ${i % 2 === 0 ? 'left' : 'right'}`}
+              style={{ '--i': i } as React.CSSProperties}
+            >
+              <div className="tl-dot" />
+              <div className="tl-card">
+                <div className="tl-head">
+                  <span className="tl-icon" style={{ background: exp.gradient }}>{exp.icon}</span>
                   <div>
-                    <h3 className="experience-company">{exp.company}</h3>
-                    <p className="experience-position">{exp.position}</p>
-                  </div>
-                  <div className="experience-meta">
-                    <span className="experience-period">{exp.period}</span>
-                    <span className="experience-location">📍 {exp.location}</span>
+                    <h3>{exp.title}</h3>
+                    <p className="tl-company">{exp.company}</p>
                   </div>
                 </div>
-                <ul className="experience-description">
-                  {exp.description.map((item, itemIndex) => (
-                    <li key={itemIndex}>
-                      <span className="bullet"></span>
-                      {item}
-                    </li>
+                <span className="tl-period">{exp.period}</span>
+                <p className="tl-desc">{exp.description}</p>
+                <div className="tl-tags">
+                  {exp.tags.map((t) => (
+                    <span key={t}>{t}</span>
                   ))}
-                </ul>
+                </div>
               </div>
             </div>
           ))}

@@ -1,91 +1,73 @@
-'use client'
-
-import { useEffect, useRef } from 'react'
 import './Skills.css'
 
-const skillCategories = [
+const categories = [
   {
     title: 'Programming Languages',
-    icon: '💻',
-    gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    skills: ['Python', 'JavaScript', 'HTML', 'CSS', 'C++']
+    skills: [
+      { name: 'Python', icon: '🐍', level: 95 },
+      { name: 'JavaScript', icon: '⚡', level: 85 },
+      { name: 'HTML5 / CSS3', icon: '🎨', level: 90 },
+      { name: 'SQL', icon: '🗃️', level: 85 },
+    ],
   },
   {
-    title: 'Web Development',
-    icon: '🌐',
-    gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-    skills: ['Django', 'Flask', 'React', 'Next.js', 'REST APIs']
+    title: 'AI / ML Frameworks',
+    skills: [
+      { name: 'PyTorch', icon: '🔥', level: 88 },
+      { name: 'TensorFlow', icon: '🧠', level: 85 },
+      { name: 'Scikit-learn', icon: '🔬', level: 90 },
+      { name: 'Computer Vision / NLP', icon: '👁️', level: 88 },
+    ],
   },
   {
-    title: 'Machine Learning',
-    icon: '🤖',
-    gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-    skills: ['PyTorch', 'TensorFlow', 'Scikit-learn', 'Deep Learning', 'Computer Vision', 'NLP']
+    title: 'Web & Backend',
+    skills: [
+      { name: 'Django', icon: '🌐', level: 85 },
+      { name: 'Flask', icon: '⚗️', level: 92 },
+      { name: 'React.js', icon: '⚛️', level: 85 },
+      { name: 'Next.js', icon: '▲', level: 82 },
+    ],
   },
   {
-    title: 'DevOps & Tools',
-    icon: '⚙️',
-    gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
-    skills: ['Docker', 'GitLab', 'Git', 'Linux', 'Windows']
+    title: 'Databases & DevOps',
+    skills: [
+      { name: 'PostgreSQL', icon: '🐘', level: 88 },
+      { name: 'MongoDB / MySQL', icon: '🗄️', level: 80 },
+      { name: 'Docker', icon: '🐳', level: 82 },
+      { name: 'Git / Linux', icon: '🌱', level: 88 },
+    ],
   },
-  {
-    title: 'Data Handling',
-    icon: '📊',
-    gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
-    skills: ['Data Scraping', 'Data Extraction', 'Data Migration', 'Web Scraping', 'Selenium', 'Beautiful Soup']
-  },
-  {
-    title: 'Databases',
-    icon: '🗄️',
-    gradient: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
-    skills: ['PostgreSQL', 'MongoDB', 'MySQL']
-  }
 ]
 
 export default function Skills() {
-  const skillsRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry, index) => {
-          if (entry.isIntersecting) {
-            setTimeout(() => {
-              entry.target.classList.add('animate-in')
-            }, index * 100)
-          }
-        })
-      },
-      { threshold: 0.1 }
-    )
-
-    const cards = skillsRef.current?.querySelectorAll('.skill-category')
-    cards?.forEach((card) => observer.observe(card))
-
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <section id="skills" className="skills-section">
+    <section id="skills" className="skills">
       <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">
-            <span className="title-accent">Technical</span> Skills
-          </h2>
-          <p className="section-subtitle">Technologies and tools I work with</p>
+        <div className="section-head reveal-up">
+          <h2 className="section-title grad-pink">Tech Stack</h2>
+          <p className="section-desc">Technologies and tools I use to build intelligent systems</p>
         </div>
-        <div className="skills-grid" ref={skillsRef}>
-          {skillCategories.map((category, index) => (
-            <div key={index} className="skill-category">
-              <div className="skill-category-header">
-                <div className="skill-icon" style={{ background: category.gradient }}>
-                  <span>{category.icon}</span>
-                </div>
-                <h3 className="skill-category-title">{category.title}</h3>
-              </div>
-              <div className="skill-tags">
-                {category.skills.map((skill, skillIndex) => (
-                  <span key={skillIndex} className="skill-tag">{skill}</span>
+
+        <div className="skills-grid">
+          {categories.map((cat, i) => (
+            <div
+              key={cat.title}
+              className="skill-card reveal-up"
+              style={{ '--i': i } as React.CSSProperties}
+            >
+              <h3>{cat.title}</h3>
+              <div className="skill-list">
+                {cat.skills.map((s) => (
+                  <div key={s.name} className="skill-row">
+                    <div className="skill-meta">
+                      <span className="skill-icon">{s.icon}</span>
+                      <span className="skill-name">{s.name}</span>
+                      <span className="skill-pct">{s.level}%</span>
+                    </div>
+                    <div className="skill-bar">
+                      <div className="skill-fill" style={{ width: `${s.level}%` }} />
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
