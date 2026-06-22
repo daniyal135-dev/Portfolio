@@ -8,6 +8,7 @@ import Experience from '@/components/Experience'
 import Skills from '@/components/Skills'
 import Certifications from '@/components/Certifications'
 import Contact from '@/components/Contact'
+import WorkTogether from '@/components/WorkTogether'
 import Footer from '@/components/Footer'
 
 export default function Home() {
@@ -19,11 +20,12 @@ export default function Home() {
       <main>
         <Hero />
         <About />
-        <Certifications />
         <Projects />
         <Experience />
         <Skills />
+        <Certifications />
         <Contact />
+        <WorkTogether />
         <Footer />
       </main>
     </>

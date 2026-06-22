@@ -44,7 +44,7 @@ export default function Skills() {
     <section id="skills" className="skills">
       <div className="container">
         <div className="section-head reveal-up">
-          <h2 className="section-title grad-pink">Tech Stack</h2>
+          <h2 className="section-title grad-pink">Technical Skills</h2>
           <p className="section-desc">Technologies and tools I use to build intelligent systems</p>
         </div>
 
@@ -79,6 +79,32 @@ export default function Skills() {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="expertise-box reveal-up" style={{ '--i': 1 } as React.CSSProperties}>
+          <h3 className="expertise-title">Professional Expertise</h3>
+          <p className="expertise-desc">
+            With hands-on experience in AI and full-stack development, I bring comprehensive
+            knowledge in machine learning, Python ecosystems, and scalable web application deployment.
+          </p>
+          <div className="expertise-stats">
+            <div className="expertise-stat">
+              <span className="stat-num">2+</span>
+              <span className="stat-label">Years Experience</span>
+            </div>
+            <div className="expertise-stat">
+              <span className="stat-num">4+</span>
+              <span className="stat-label">Projects Completed</span>
+            </div>
+            <div className="expertise-stat">
+              <span className="stat-num">3</span>
+              <span className="stat-label">Certifications</span>
+            </div>
+            <div className="expertise-stat">
+              <span className="stat-num">4</span>
+              <span className="stat-label">Skill Categories</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

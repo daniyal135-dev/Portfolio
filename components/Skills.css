@@ -75,8 +75,70 @@
   width: var(--w);
 }
 
+.expertise-box {
+  margin-top: 48px;
+  padding: 48px 40px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 50%, #6366f1 100%);
+  text-align: center;
+  box-shadow: 0 24px 48px rgba(37, 99, 235, 0.25);
+}
+
+.expertise-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.expertise-desc {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 720px;
+  margin: 0 auto 40px;
+  line-height: 1.75;
+}
+
+.expertise-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.expertise-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-num {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
 @media (max-width: 768px) {
   .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .expertise-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .expertise-box {
+    padding: 36px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .expertise-stats {
     grid-template-columns: 1fr;
   }
 }

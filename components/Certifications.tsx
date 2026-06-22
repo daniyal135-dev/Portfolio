@@ -7,6 +7,7 @@ const items = [
     period: '2024',
     desc: 'Data wrangling, cleaning, exploratory data analysis, and visualization using pandas, NumPy, and Matplotlib.',
     icon: '🐍',
+    verifyUrl: 'https://drive.google.com/file/d/1eb3F0TsPJEIXeo5ZKKBC8D7znJ7rMCFh/view',
   },
   {
     title: 'Data Analysis with Python',
@@ -14,6 +15,7 @@ const items = [
     period: '2024',
     desc: 'Data preprocessing, statistical analysis, and predictive modeling with scikit-learn, Matplotlib, and Seaborn.',
     icon: '📊',
+    verifyUrl: 'https://drive.google.com/file/d/17vSQENr7e7nwl0oJZvEhD_GvVbHd513P/view',
   },
   {
     title: 'CCNA',
@@ -21,6 +23,7 @@ const items = [
     period: '2022',
     desc: 'Routing & Switching, Subnetting, VLANs, NAT, ACLs, WAN, IP Addressing, and Network Security.',
     icon: '🌐',
+    verifyUrl: 'https://www.credly.com/users/mohammad-daniyal-sher/badges/credly',
   },
 ]
 
@@ -86,9 +89,51 @@ export default function Certifications() {
                     </div>
                     <p className="cert-org">{c.org}</p>
                     <p className="cert-desc">{c.desc}</p>
+                    <a
+                      href={c.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cert-verify-btn"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16">
+                        <path d="M9 12l2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
+                        <circle cx="12" cy="12" r="9" />
+                      </svg>
+                      Verify Badge
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </a>
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="learning-box reveal-up" style={{ '--i': 1 } as React.CSSProperties}>
+          <h3 className="learning-title">Continuous Learning</h3>
+          <p className="learning-desc">
+            I am committed to staying current with the latest technologies in AI and full-stack
+            development. These certifications and academic pursuits reflect my dedication to
+            professional growth in machine learning, data science, and modern web technologies.
+          </p>
+          <div className="learning-stats">
+            <div className="learning-stat">
+              <span className="stat-num">3</span>
+              <span className="stat-label">Certifications</span>
+            </div>
+            <div className="learning-stat">
+              <span className="stat-num">3</span>
+              <span className="stat-label">Degrees</span>
+            </div>
+            <div className="learning-stat">
+              <span className="stat-num">2</span>
+              <span className="stat-label">IBM Courses</span>
+            </div>
+            <div className="learning-stat">
+              <span className="stat-num">1</span>
+              <span className="stat-label">CCNA</span>
             </div>
           </div>
         </div>
